@@ -193,7 +193,7 @@ importers:
         version: 1.22.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       chart.js:
         specifier: ^4.5.1
-        version: 4.6.2
+        version: 4.6.3
       next:
         specifier: 16.5.0
         version: 16.5.0(@babel/core@7.29.7(supports-color@8.1.1))(@types/node@26.6.11)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -208,7 +208,7 @@ importers:
         version: 19.3.1
       react-chartjs-2:
         specifier: ^6.0.0
-        version: 6.0.0(chart.js@4.6.2)(react@19.3.1)
+        version: 6.0.0(chart.js@4.6.3)(react@19.3.1)
       react-dom:
         specifier: ^19.2.7
         version: 19.3.1(react@19.3.1)
@@ -2049,8 +2049,8 @@ packages:
     resolution: {integrity: sha512-oKnbhFyRIXpUuez8iBMmyEa4nbj4IOQyuhc/wy9kY7/WVPcwIO9VA668Pu8RkO7+0G76SLROeyw9CpQ061i4mA==}
     engines: {node: '>=10'}
 
-  chart.js@4.6.2:
-    resolution: {integrity: sha512-xachB+pPHjp0syJi7llUBA1w3kMYl6NF3o7eVrvjnWCT+IB2zMaF2pX5UYDiwbbfsioFEIRnAjreNOMsGj5TIA==}
+  chart.js@4.6.3:
+    resolution: {integrity: sha512-KbF9XJ3USE/eqhh5yNJh5fNIu/yDtVabYaNk2SueG86wpmN4XPAp+EAiOsTMQWdvnhUEDfvqd3RJuM37cWEKXg==}
     engines: {pnpm: '>=12'}
 
   chrome-trace-event@1.0.4:
@@ -5907,7 +5907,7 @@ snapshots:
       ansi-styles: 4.3.0
       supports-color: 7.2.0
 
-  chart.js@4.6.2:
+  chart.js@4.6.3:
     dependencies:
       '@kurkle/color': 0.6.6
 
@@ -7315,9 +7315,9 @@ snapshots:
     dependencies:
       safe-buffer: 5.2.1
 
-  react-chartjs-2@6.0.0(chart.js@4.6.2)(react@19.3.1):
+  react-chartjs-2@6.0.0(chart.js@4.6.3)(react@19.3.1):
     dependencies:
-      chart.js: 4.6.2
+      chart.js: 4.6.3
       react: 19.3.1
 
   react-dom@19.3.1(react@19.3.1):
