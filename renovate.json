@@ -63,8 +63,6 @@
       "groupName": "Weekly patch and minor updates",
       "groupSlug": "weekly-patch-minor",
       "groupSingleUpdates": true,
-      "separateMajorMinor": true,
-      "separateMinorPatch": false,
       "updateNotScheduled": false
     }
   ]
