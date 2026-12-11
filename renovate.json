@@ -1,22 +1,37 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended"
+  ],
   "dependencyDashboardApproval": false,
   "automerge": true,
   "platformAutomerge": true,
   "rangeStrategy": "auto",
-  "ignorePaths": ["apps/mobile/**"],
+  "ignorePaths": [
+    "apps/mobile/**"
+  ],
   "minimumReleaseAge": "3 days",
   "timezone": "Europe/Berlin",
-  "schedule": ["* * * * 1"],
+  "schedule": [
+    "* * * * 1"
+  ],
   "updateNotScheduled": false,
   "vulnerabilityAlerts": {
-    "updateNotScheduled": true
+    "updateNotScheduled": true,
+    "groupName": null,
+    "schedule": [],
+    "dependencyDashboardApproval": false,
+    "rebaseWhen": "auto"
   },
   "packageRules": [
     {
-      "matchManagers": ["npm"],
-      "matchUpdateTypes": ["minor", "patch"],
+      "matchManagers": [
+        "npm"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
       "groupName": "weekly npm minor and patch updates"
     },
     {
@@ -30,6 +45,18 @@
         "@types/react",
         "@types/react-dom"
       ]
+    },
+    {
+      "description": "Keep non-security major upgrades manual and stop automatic rebases",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "matchJsonata": [
+        "$not(isVulnerabilityAlert = true)"
+      ],
+      "dependencyDashboardApproval": true,
+      "automerge": false,
+      "rebaseWhen": "never"
     }
   ]
 }
