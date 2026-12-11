@@ -7,7 +7,18 @@
   "rangeStrategy": "auto",
   "ignorePaths": ["apps/mobile/**"],
   "minimumReleaseAge": "3 days",
+  "timezone": "Europe/Berlin",
+  "schedule": ["* * * * 1"],
+  "updateNotScheduled": false,
+  "vulnerabilityAlerts": {
+    "updateNotScheduled": true
+  },
   "packageRules": [
+    {
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "groupName": "weekly npm minor and patch updates"
+    },
     {
       "groupName": "React and Next.js",
       "matchPackageNames": [
