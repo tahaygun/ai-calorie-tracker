@@ -1,7 +1,12 @@
 import { compressImage, fileToBase64 } from '@/lib/utils/clientImageProcessing';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 describe('clientImageProcessing utilities', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
   describe('compressImage', () => {
     it('should reject non-image file types', async () => {
       const nonImageFile = new File(['hello'], 'document.pdf', { type: 'application/pdf' });
@@ -9,12 +14,18 @@ describe('clientImageProcessing utilities', () => {
     });
 
     it('should process and compress an image file', async () => {
+      // Image decoding is mocked below, so mock the corresponding object URL lifecycle.
+      // Vitest 5.1.2's jsdom Blob bridge is incompatible with jsdom 31.3.0.
+      const objectUrl = 'blob:mock-image';
+      const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue(objectUrl);
+      const revokeObjectURL = vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => {});
+      const drawImage = vi.fn();
       // Mock Image & canvas context behavior in Vitest JSDOM
       const mockCanvas = {
         width: 0,
         height: 0,
         getContext: vi.fn().mockReturnValue({
-          drawImage: vi.fn(),
+          drawImage,
         }),
         toBlob: vi.fn((callback: (_blob: Blob | null) => void) => {
           const blob = new Blob(['compressed-image-data'], { type: 'image/jpeg' });
@@ -22,11 +33,12 @@ describe('clientImageProcessing utilities', () => {
         }),
       };
 
+      const createElement = document.createElement.bind(document);
       vi.spyOn(document, 'createElement').mockImplementation((tagName: string) => {
         if (tagName === 'canvas') {
           return mockCanvas as unknown as HTMLCanvasElement;
         }
-        return document.createElement(tagName);
+        return createElement(tagName);
       });
 
       // Mock Image constructor
@@ -55,6 +67,14 @@ describe('clientImageProcessing utilities', () => {
 
       expect(result).toBeInstanceOf(File);
       expect(result.type).toBe('image/jpeg');
+      expect(result.name).toBe(mockFile.name);
+      expect(result.size).toBeGreaterThan(0);
+      expect(createObjectURL).toHaveBeenCalledWith(mockFile);
+      expect(revokeObjectURL).toHaveBeenCalledWith(objectUrl);
+      expect(mockCanvas.width).toBe(800);
+      expect(mockCanvas.height).toBe(600);
+      expect(drawImage).toHaveBeenCalledWith(expect.any(MockImage), 0, 0, 800, 600);
+      expect(mockCanvas.toBlob).toHaveBeenCalledWith(expect.any(Function), 'image/jpeg', 0.8);
     });
   });
 
